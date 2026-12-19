@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .contact-container {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .contact-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .contact-header h1 {
+      color: #264653;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .contact-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .contact-form-side {
+      padding: 35px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.9rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2a9d8f;
+    }
+    .submit-contact-btn {
+      background: #3e5c4b;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .submit-contact-btn:hover {
+      background: #2a9d8f;
+    }
+    .contact-info-side {
+      background: #3e5c4b;
+      color: white;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .info-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+    .info-icon {
+      font-size: 1.25rem;
+      color: #bfe3d5;
+      margin-top: 3px;
+    }
+    .info-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+    .info-item p {
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      line-height: 1.4;
+    }
+    .emergency-callout {
+      background: rgba(231, 111, 81, 0.25);
+      border: 1px solid #e76f51;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 15px;
+    }
+    .emergency-callout h5 {
+      color: #ffb4a2;
+      margin-bottom: 4px;
+    }
+    .emergency-callout p {
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html"><b>Home</b></a>
+      <a href="doctors.html"><b>Find a Therapist</b></a>
+      <a href="resources.html"><b>Resources</b></a>
+      <a href="contact.html"><b>Contact Us</b></a>
+      <a href="about.html"><b>About</b></a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn"><b><i class="fa-solid fa-comments"></i> Chat</b></a>
+      <div class="user-badge-container">
+        <div class="student-info-pill">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>{{ user.name if user else 'Student' }}</span>
+        </div>
+        <a href="/logout" class="logout-nav-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="contact-container">
+    <div class="contact-header">
+      <h1>We Are Here For You</h1>
+      <p>Have questions, need guidance, or want to connect with student wellness counseling? Reach out anytime.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Form -->
+      <div class="contact-form-side">
+        <h3 style="color:#264653;margin-bottom:18px;">Send a Message</h3>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Student / Email Address</label>
+            <input type="email" id="contactEmail" placeholder="you@university.edu" required>
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">What would you like support with?</label>
+            <select id="contactSubject">
+              <option value="counseling">Scheduling an Appointment</option>
+              <option value="academic-stress">Academic & Exam Stress</option>
+              <option value="feedback">Platform Feedback / Suggestions</option>
+              <option value="general">General Inquiries</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMsg">Message</label>
+            <textarea id="contactMsg" rows="4" placeholder="Share anything you feel comfortable with..." required></textarea>
+          </div>
+          <button type="submit" class="submit-contact-btn" id="contactSubmitBtn">Submit Message</button>
+          <div id="contactFeedback" style="display:none;margin-top:14px;padding:10px;border-radius:6px;background:#f0fdf4;color:#166534;font-size:0.9rem;">
+            ✅ Thank you! Your message has been received. A student wellness advisor will get back to you shortly.
+          </div>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="contact-info-side">
+        <div>
+          <h3 style="color:#ffffff;margin-bottom:20px;">Contact Information</h3>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h4>Campus Wellness Center</h4>
+              <p>Student Activity Building, Room 204<br>Higher Education Campus</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <h4>Walk-in Hours</h4>
+              <p>Monday – Friday: 9:00 AM – 5:00 PM<br>Weekends: Emergency on-call</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h4>Email Support</h4>
+              <p>wellness@solivana.edu<br>support@solivana.edu</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="emergency-callout">
+          <h5><i class="fa-solid fa-triangle-exclamation"></i> Immediate Crisis?</h5>
+          <p>Call the 24/7 National Mental Health Helpline: <strong>14416</strong> or Emergency Services at <strong>112</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>Solivana</h3>
+        <p>Empowering students with mental wellness, support, and positivity.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Solivana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactFeedback').style.display = 'block';
+      document.getElementById('contactSubmitBtn').disabled = true;
+      document.getElementById('contactSubmitBtn').textContent = 'Message Sent';
+      setTimeout(() => {
+        document.getElementById('contactForm').reset();
+        document.getElementById('contactSubmitBtn').disabled = false;
+        document.getElementById('contactSubmitBtn').textContent = 'Submit Message';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

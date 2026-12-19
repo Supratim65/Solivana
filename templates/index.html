@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solivana - Student Mental Health Sanctuary</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html"><b>Home</b></a>
+      <a href="doctors.html"><b>Find a Therapist</b></a>
+      <a href="resources.html"><b>Resources</b></a>
+      <a href="contact.html"><b>Contact Us</b></a>
+      <a href="about.html"><b>About</b></a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn"><b><i class="fa-solid fa-comments"></i> Chat</b></a>
+      <div class="user-badge-container">
+        <div class="student-info-pill" title="{{ user.email if user else '' }}">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>{{ user.name if user else 'Student' }}</span>
+          {% if user and user.department %}
+            <span class="student-dept-tag">{{ user.department.split('&')[0].strip() }}</span>
+          {% endif %}
+        </div>
+        <a href="/logout" class="logout-nav-btn" title="Sign out of Solivana">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Body -->
+  <!-- Search Bar & Personalized Hero -->
+  <section class="head">
+    <div class="head-content">
+      <div class="welcome-chip-label">
+        <i class="fa-solid fa-graduation-cap"></i> Student Wellness Sanctuary
+      </div>
+      <h1>Welcome, {{ user.name if user else 'Student' }} 👋</h1>
+      <p>
+        {% if user %}
+          Student ID: <strong>{{ user.student_id }}</strong> • {{ user.year }} • {{ user.department }}
+        {% else %}
+          Your AI-powered companion for Mental Health and Psychological Support in Higher Education.
+        {% endif %}
+      </p>
+                
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" id="mainSearchInput" placeholder="Search for meditation, sleep, ASMR, books, podcasts, journal..." class="search-input">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      </div>
+
+      <!-- Quick Mood Check-In -->
+      <div class="mood-tracker-container">
+        <div class="mood-tracker-title">
+          <i class="fa-solid fa-heart-pulse" style="color:#e76f51;"></i> Quick Mood Check-In: How are you feeling right now?
+        </div>
+        <div class="mood-buttons-row">
+          <button type="button" class="mood-pill-btn" onclick="selectMood('great', this)">🌟 Great</button>
+          <button type="button" class="mood-pill-btn" onclick="selectMood('calm', this)">😌 Calm</button>
+          <button type="button" class="mood-pill-btn" onclick="selectMood('okay', this)">😐 Okay</button>
+          <button type="button" class="mood-pill-btn" onclick="selectMood('stressed', this)">🌧️ Stressed</button>
+          <button type="button" class="mood-pill-btn" onclick="selectMood('help', this)">💙 Low / Need Talk</button>
+        </div>
+        <div id="moodToast" class="mood-toast-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <main class="card-container">
+    <div class="card meditation-card" onclick="goToPage('meditation.html')">
+      <img src="https://images.pexels.com/photos/7880138/pexels-photo-7880138.jpeg" alt="Meditation">
+      <h3>Meditation</h3>
+      <p>"Meditation is the doorway to the divine, where the soul remembers its infinite connection with the universe."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Start Your Journey</h4>
+          <p>Begin with guided meditation sessions</p>
+          <button class="overlay-btn">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sleep-card" onclick="goToPage('sleep.html')">
+      <img src="https://images.pexels.com/photos/3722570/pexels-photo-3722570.jpeg" alt="Sleep Cycle">
+      <h3>Sleep Cycle</h3>
+      <p>"Your sleep cycle is the silent architect, rebuilding strength, clarity, and peace each night."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Improve Your Sleep</h4>
+          <p>Track and enhance your sleep quality</p>
+          <button class="overlay-btn">Start Tracking</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card asmr-card" onclick="goToPage('asmr.html')">
+      <img src="https://images.pexels.com/photos/33799933/pexels-photo-33799933.jpeg" alt="ASMR">
+      <h3>ASMR</h3>
+      <p>"ASMR is the gentle whisper of calm that soothes the mind and relaxes the soul."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Relax & Unwind</h4>
+          <p>Find your perfect ASMR experience</p>
+          <button class="overlay-btn">Listen Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card ebook-card" onclick="goToPage('ebook.html')">
+      <img src="https://images.pexels.com/photos/28948225/pexels-photo-28948225.jpeg" alt="E-Book">
+      <h3>E-Book</h3>
+      <p>"A book is a silent teacher, guiding the mind and nourishing the soul."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Expand Your Knowledge</h4>
+          <p>Discover mental health resources</p>
+          <button class="overlay-btn">Browse Library</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card podcast-card" onclick="goToPage('podcast.html')">
+      <img src="https://images.pexels.com/photos/6686442/pexels-photo-6686442.jpeg" alt="Podcast">
+      <h3>Podcast</h3>
+      <p>"A podcast is a voice that travels through time and space, sharing stories, wisdom, and connection."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Listen & Learn</h4>
+          <p>Expert insights on mental wellness</p>
+          <button class="overlay-btn">Play Podcasts</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card journal-card" onclick="goToPage('journal.html')">
+      <img src="https://images.pexels.com/photos/6037566/pexels-photo-6037566.jpeg" alt="Journaling">
+      <h3>Journaling</h3>
+      <p>"Journaling is the mirror of the soul, where thoughts find clarity and emotions find release."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Express Yourself</h4>
+          <p>Start your personal journaling journey</p>
+          <button class="overlay-btn">Begin Writing</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blog-card" onclick="goToPage('blog.html')">
+      <img src="https://images.pexels.com/photos/8689577/pexels-photo-8689577.jpeg" alt="Blog">
+      <h3>Blog</h3>
+      <p>"Words that heal—discover insights, stories, and science for better living."</p>
+      <div class="card-overlay">
+        <div class="overlay-content">
+          <h4>Explore the Blog</h4>
+          <p>Guides, tips, and stories to inspire calm</p>
+          <button class="overlay-btn">Read Articles</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="noResultsBox" class="no-results-box">
+      <h3><i class="fa-solid fa-magnifying-glass"></i> No Matching Resource Found</h3>
+      <p>Couldn't find what you're looking for? Ask Saathi, our AI mental health companion.</p>
+      <a href="chatbot.html" class="primary-act-btn" style="background:#3e5c4b;color:white;padding:8px 18px;border-radius:8px;text-decoration:none;font-size:0.9rem;">
+        <i class="fa-solid fa-comments"></i> Ask Saathi in Chat
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>Solivana</h3>
+        <p>Empowering students with mental wellness, support, and positivity.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Solivana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

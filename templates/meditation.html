@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meditation - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html">Home</a>
+      <a href="counselling.html">Counselling</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="chatbot.html" class="chat-btn">Chat</a>
+      <div class="profile-wrapper">
+        <img src="https://via.placeholder.com/45" alt="User Profile" class="profile-pic">
+      </div>
+    </div>
+  </nav>
+
+  <!-- Meditation Page -->
+  <div class="meditation-container">
+    <h1>Relaxing Meditation Sounds</h1>
+    <p>Select and enjoy calming waves and healing frequencies </p>
+
+    <div class="sound-grid">
+      <!-- Sound Card Example -->
+      <div class="sound-card">
+        <h2>Alpha Waves</h2>
+        <p>Relaxation, calm focus, stress relief.</p>
+        <button onclick="playSound('alpha')">Play/Pause</button>
+        <audio id="alpha" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+      </div>
+
+      <div class="sound-card">
+        <h2>Beta Waves</h2>
+        <p>Increased energy, alertness, active thinking.</p>
+        <button onclick="playSound('beta')">Play/Pause</button>
+        <audio id="beta" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+      </div>
+
+      <div class="sound-card">
+        <h2>Gamma Waves</h2>
+        <p>Enhanced memory, creativity, mental clarity.</p>
+        <button onclick="playSound('gamma')">Play/Pause</button>
+        <audio id="gamma" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+      </div>
+
+      <div class="sound-card">
+        <h2>Healing Sounds</h2>
+        <p>Deep relaxation, meditation, inner peace.</p>
+        <button onclick="playSound('healing')">Play/Pause</button>
+        <audio id="healing" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

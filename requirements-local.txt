@@ -1,0 +1,5 @@
+# Optional dependencies for running the local offline Llama GGUF model
+-r requirements.txt
+llama-cpp-python>=0.3.0
+numpy
+diskcache

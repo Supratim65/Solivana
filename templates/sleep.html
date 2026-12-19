@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleep Better - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html">Home</a>
+      <a href="counselling.html">Counselling</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="chatbot.html" class="chat-btn">Chat</a>
+      <div class="profile-wrapper">
+        <img src="https://via.placeholder.com/45" alt="User Profile" class="profile-pic">
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Better Sleep, Better You 🌙</h1>
+    <p>Discover soothing sounds and healthy sleep routines for a refreshed mind.</p>
+  </section>
+
+  <!-- Sleep Features -->
+  <div class="sleep-grid">
+    <div class="sleep-card">
+      <h2>Sleeping Sounds</h2>
+      <p>Relaxing sounds like rain, ocean waves, and white noise to help you drift off peacefully.</p>
+      <button onclick="playSleepSound('rain')">Play/Pause</button>
+      <audio id="rain" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio>
+    </div>
+
+    <div class="sleep-card">
+      <h2>Sleep Quality</h2>
+      <p>Track your sleep patterns and get tips for improving your bedtime routine.</p>
+      <button onclick="showTip()">Show Tip</button>
+    </div>
+
+    <div class="sleep-card">
+      <h2>Guided Sleep Sessions</h2>
+      <p>Listen to guided sleep meditations and stories designed for deep relaxation.</p>
+      <button onclick="playSleepSound('guided')">Play/Pause</button>
+      <audio id="guided" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"></audio>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

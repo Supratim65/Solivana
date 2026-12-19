@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counseling Services - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .counseling-hero {
+      background: linear-gradient(135deg, #3e5c4b 0%, #264653 100%);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .counseling-hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+    .counseling-hero p {
+      font-size: 1.1rem;
+      color: #e0f2fe;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .counseling-body-box {
+      max-width: 950px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .counseling-intro-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .counseling-intro-card h2 {
+      color: #264653;
+      font-size: 1.6rem;
+    }
+    .counseling-intro-card p {
+      color: #475569;
+      line-height: 1.6;
+    }
+    .action-btn-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .primary-act-btn {
+      background: #3e5c4b;
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .primary-act-btn:hover {
+      background: #2a9d8f;
+    }
+    .secondary-act-btn {
+      background: #eef7f3;
+      color: #264653;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1.5px solid #3e5c4b;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .secondary-act-btn:hover {
+      background: #3e5c4b;
+      color: white;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .step-card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      border-top: 4px solid #2a9d8f;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .step-number {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #2a9d8f;
+      margin-bottom: 6px;
+    }
+    .step-card h4 {
+      color: #264653;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      color: #64748b;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html"><b>Home</b></a>
+      <a href="doctors.html"><b>Find a Therapist</b></a>
+      <a href="resources.html"><b>Resources</b></a>
+      <a href="contact.html"><b>Contact Us</b></a>
+      <a href="about.html"><b>About</b></a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn"><b>Chat</b></a>
+      <img src="https://i.pravatar.cc/40" alt="User" class="user-profile">
+    </div>
+  </nav>
+
+  <div class="counseling-hero">
+    <h1>Student Counseling & Psychological Services</h1>
+    <p>Professional, confidential, and compassionate mental health care designed specifically for university students.</p>
+  </div>
+
+  <div class="counseling-body-box">
+    <div class="counseling-intro-card">
+      <h2>Taking the First Step</h2>
+      <p>Speaking with a counselor or clinical psychologist gives you a safe, structured space to work through anxiety, burnout, relationship concerns, grief, or academic pressures. Sessions are strictly confidential and tailored to your pace.</p>
+      
+      <div class="action-btn-row">
+        <a href="doctors.html" class="primary-act-btn"><i class="fa-solid fa-user-doctor"></i> View Doctors & Book Session</a>
+        <a href="chatbot.html" class="secondary-act-btn"><i class="fa-solid fa-comments"></i> Chat with Saathi First</a>
+      </div>
+    </div>
+
+    <h3 style="color:#264653;margin-top:40px;text-align:center;">How It Works</h3>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <h4>Select Your Specialist</h4>
+        <p>Explore our therapist directory to choose a counselor or clinical psychologist matching your needs.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <h4>Online or In-Person</h4>
+        <p>Book a private video tele-consultation or an in-person chamber appointment on campus.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <h4>Ongoing Compassionate Care</h4>
+        <p>Follow-up sessions, personalized coping strategies, and coordinated campus wellness support.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>Solivana</h3>
+        <p>Empowering students with mental wellness, support, and positivity.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Solivana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

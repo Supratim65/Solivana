@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journaling</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📔 My Journal</h1>
+    <p>Write your thoughts, ideas, and reflections here.</p>
+  </header>
+
+  <main class="journal-container">
+    <!-- Sidebar for folders & notes -->
+    <aside class="sidebar">
+      <button id="newFolderBtn">➕ New Folder</button>
+      <button id="newNoteBtn">📝 New Note</button>
+      <div id="folderList"></div>
+    </aside>
+
+    <!-- Editor -->
+    <section class="editor">
+      <input type="text" id="noteTitle" placeholder="Untitled Note">
+      <textarea id="noteContent" placeholder="Start writing your thoughts..."></textarea>
+      <button id="saveNoteBtn">💾 Save Note</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

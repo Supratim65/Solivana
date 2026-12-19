@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Solivana - Student Portal Login</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #3e5c4b;
+      --primary-hover: #2e4638;
+      --accent: #2a9d8f;
+      --accent-light: #eef7f3;
+      --text-dark: #264653;
+      --text-muted: #64748b;
+      --danger: #e76f51;
+      --border-color: #e2e8f0;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body.login-body-page {
+      background: linear-gradient(135deg, #f0f7f4 0%, #e2efe9 50%, #d8e9e2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 960px;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(38, 70, 83, 0.12);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      border: 1px solid rgba(62, 92, 75, 0.12);
+      min-height: 620px;
+    }
+
+    @media (max-width: 820px) {
+      .auth-card-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+      .brand-sidebar {
+        display: none;
+      }
+    }
+
+    /* Brand Left Sidebar */
+    .brand-sidebar {
+      background: linear-gradient(160deg, #3e5c4b 0%, #264653 100%);
+      color: white;
+      padding: 45px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      background: #fdfbf7;
+      transition: transform 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-row:hover .brand-logo-img {
+      transform: scale(1.08) rotate(4deg);
+    }
+
+    .brand-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .sidebar-hero-text {
+      margin: 35px 0;
+    }
+
+    .sidebar-hero-text h2 {
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: #f1faee;
+    }
+
+    .sidebar-hero-text p {
+      font-size: 0.95rem;
+      color: #c9e4d6;
+      line-height: 1.6;
+    }
+
+    .feature-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #e3f2fd;
+    }
+
+    .feature-item i {
+      color: #52b788;
+      font-size: 1.1rem;
+    }
+
+    .sidebar-footer {
+      font-size: 0.78rem;
+      color: #a3c4b6;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Auth Main Content */
+    .auth-main-content {
+      padding: 40px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 480px) {
+      .auth-main-content {
+        padding: 30px 20px;
+      }
+    }
+
+    .auth-tabs-nav {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 26px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .auth-form-title {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .auth-form-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group-item {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .form-input-field {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fdfdfd;
+      color: #1e293b;
+    }
+
+    .form-input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+      background: #ffffff;
+    }
+
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Captcha Section */
+    .captcha-container {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .captcha-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .captcha-header span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .captcha-display-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .captcha-img-box {
+      flex: 1;
+      height: 46px;
+      display: flex;
+      align-items: center;
+    }
+
+    .captcha-img-box img {
+      width: 100%;
+      max-width: 180px;
+      height: 46px;
+      display: block;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .captcha-refresh-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #475569;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .captcha-refresh-btn:hover {
+      background: #eef7f3;
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: rotate(45deg);
+    }
+
+    .captcha-input-field {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .captcha-input-field:focus {
+      border-color: var(--accent);
+    }
+
+    /* Submit Button */
+    .auth-submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(62, 92, 75, 0.25);
+    }
+
+    .auth-submit-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .demo-login-chip {
+      margin-top: 16px;
+      background: #eef7f3;
+      border: 1px solid #c9e4d6;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #264653;
+    }
+
+    .demo-fill-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-alert-msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .auth-alert-msg.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+    }
+
+    .auth-alert-msg.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+  </style>
+</head>
+<body class="login-body-page">
+
+  <div class="auth-card-container">
+    <!-- Left Sidebar Branding -->
+    <div class="brand-sidebar">
+      <div>
+        <div class="brand-logo-row">
+          <img src="/static/images/logo.png" alt="Solivana Logo" class="brand-logo-img">
+          <div>
+            <span class="brand-title">Solivana</span>
+            <div style="font-size: 0.72rem; color: #d1fae5; letter-spacing: 0.8px; font-weight: 600; text-transform: uppercase;">A Brighter You, Together</div>
+          </div>
+        </div>
+
+        <div class="sidebar-hero-text">
+          <h2>Your Space to Breathe, Heal & Grow</h2>
+          <p>The student mental health and psychological companion designed specifically for college life.</p>
+        </div>
+
+        <ul class="feature-highlights">
+          <li class="feature-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>24/7 AI First-Aid Companion (Saathi)</span>
+          </li>
+          <li class="feature-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Verified Campus Psychological Network</span>
+          </li>
+          <li class="feature-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Evidence-based GAD-2 & PHQ-2 Screening</span>
+          </li>
+          <li class="feature-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>100% Confidential & Secure Student Privacy</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <i class="fa-solid fa-shield-heart"></i> In crisis? Call Tele-MANAS <strong>14416</strong> or <strong>112</strong> anytime.
+      </div>
+    </div>
+
+    <!-- Right Side: Auth Forms -->
+    <div class="auth-main-content">
+      <!-- Tab Switcher -->
+      <div class="auth-tabs-nav">
+        <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+        <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">
+          <i class="fa-solid fa-user-plus"></i> Student Sign Up
+        </button>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="authAlert" class="auth-alert-msg"></div>
+
+      <!-- ================= LOGIN FORM ================= -->
+      <form id="signInForm" onsubmit="handleSignInSubmit(event)">
+        <h3 class="auth-form-title">Welcome to Solivana</h3>
+        <p class="auth-form-subtitle">Please enter your student credentials to enter the wellness portal.</p>
+
+        <div class="form-group-item">
+          <label class="form-label" for="loginIdentifier">Student Email or Student ID</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="text" id="loginIdentifier" class="form-input-field" placeholder="student@solivana.edu or SOL-2026-4412" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group-item">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" class="form-input-field" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility('loginPassword', this)">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Security CAPTCHA -->
+        <div class="captcha-container">
+          <div class="captcha-header">
+            <span><i class="fa-solid fa-shield-halved"></i> Security Verification</span>
+            <span style="font-size:0.75rem;color:#64748b;">Case-insensitive</span>
+          </div>
+          <div class="captcha-display-row">
+            <div class="captcha-img-box">
+              <img id="loginCaptchaImg" src="/api/captcha-image" alt="Security CAPTCHA" title="Click to refresh" onclick="refreshCaptcha('login')">
+            </div>
+            <button type="button" class="captcha-refresh-btn" title="Refresh CAPTCHA code" onclick="refreshCaptcha('login')">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+          <input type="text" id="loginCaptchaInput" class="captcha-input-field" placeholder="ENTER CODE ABOVE" maxlength="6" required autocomplete="off">
+        </div>
+
+        <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+          <span>Sign In to Portal</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <!-- Quick 1-Click Demo Login Helper -->
+        <div class="demo-login-chip">
+          <span><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Demo Account:</strong> student@solivana.edu</span>
+          <button type="button" class="demo-fill-btn" onclick="fillDemoCredentials()">Auto-Fill</button>
+        </div>
+      </form>
+
+      <!-- ================= REGISTRATION FORM ================= -->
+      <form id="signUpForm" style="display:none;" onsubmit="handleSignUpSubmit(event)">
+        <h3 class="auth-form-title">Student Registration</h3>
+        <p class="auth-form-subtitle">Create your confidential student well-being account.</p>
+
+        <div class="form-group-item">
+          <label class="form-label" for="regName">Full Student Name</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input type="text" id="regName" class="form-input-field" placeholder="e.g. Priya Sharma" required>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group-item">
+            <label class="form-label" for="regEmail">University Email</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="regEmail" class="form-input-field" placeholder="priya@college.edu" required>
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label class="form-label" for="regStudentId">Student ID / Roll No</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-id-card input-icon"></i>
+              <input type="text" id="regStudentId" class="form-input-field" placeholder="SOL-2026-8821" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group-item">
+            <label class="form-label" for="regDept">Department / Major</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-graduation-cap input-icon"></i>
+              <select id="regDept" class="form-input-field" style="padding-left:40px;" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                <option value="Psychology & Behavioral Sciences">Psychology & Behavioral Sciences</option>
+                <option value="Medicine & Health Sciences">Medicine & Health Sciences</option>
+                <option value="Electrical / Mechanical Engineering">Engineering (Other)</option>
+                <option value="Business Administration & Commerce">Business & Commerce</option>
+                <option value="Arts, Humanities & Design">Arts & Humanities</option>
+                <option value="Sciences & Mathematics">Sciences & Mathematics</option>
+                <option value="Other">Other Disciplines</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label class="form-label" for="regYear">Academic Year</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-calendar-days input-icon"></i>
+              <select id="regYear" class="form-input-field" style="padding-left:40px;" required>
+                <option value="" disabled selected>Select Year</option>
+                <option value="1st Year (Freshman)">1st Year (Freshman)</option>
+                <option value="2nd Year (Sophomore)">2nd Year (Sophomore)</option>
+                <option value="3rd Year (Junior)">3rd Year (Junior)</option>
+                <option value="4th Year (Senior)">4th Year (Senior)</option>
+                <option value="Postgraduate / Ph.D.">Postgraduate / Ph.D.</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group-item">
+            <label class="form-label" for="regPassword">Create Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="regPassword" class="form-input-field" placeholder="At least 6 chars" minlength="6" required>
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label class="form-label" for="regConfirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <input type="password" id="regConfirmPassword" class="form-input-field" placeholder="Confirm" minlength="6" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registration Security CAPTCHA -->
+        <div class="captcha-container">
+          <div class="captcha-header">
+            <span><i class="fa-solid fa-shield-halved"></i> Verification CAPTCHA</span>
+          </div>
+          <div class="captcha-display-row">
+            <div class="captcha-img-box">
+              <img id="regCaptchaImg" src="/api/captcha-image" alt="Security CAPTCHA" title="Click to refresh" onclick="refreshCaptcha('reg')">
+            </div>
+            <button type="button" class="captcha-refresh-btn" title="Refresh CAPTCHA code" onclick="refreshCaptcha('reg')">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+          <input type="text" id="regCaptchaInput" class="captcha-input-field" placeholder="ENTER CODE ABOVE" maxlength="6" required autocomplete="off">
+        </div>
+
+        <button type="submit" class="auth-submit-btn" id="regSubmitBtn">
+          <span>Complete Student Registration</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function switchAuthTab(tab) {
+      const loginTab = document.getElementById('tabLoginBtn');
+      const regTab = document.getElementById('tabRegisterBtn');
+      const loginForm = document.getElementById('signInForm');
+      const regForm = document.getElementById('signUpForm');
+      const alertBox = document.getElementById('authAlert');
+
+      alertBox.style.display = 'none';
+
+      if (tab === 'login') {
+        loginTab.classList.add('active');
+        regTab.classList.remove('active');
+        loginForm.style.display = 'block';
+        regForm.style.display = 'none';
+        refreshCaptcha('login');
+      } else {
+        regTab.classList.add('active');
+        loginTab.classList.remove('active');
+        regForm.style.display = 'block';
+        loginForm.style.display = 'none';
+        refreshCaptcha('reg');
+      }
+    }
+
+    function refreshCaptcha(type) {
+      const timestamp = new Date().getTime();
+      const loginImg = document.getElementById('loginCaptchaImg');
+      const regImg = document.getElementById('regCaptchaImg');
+      if (loginImg) loginImg.src = '/api/captcha-image?' + timestamp;
+      if (regImg) regImg.src = '/api/captcha-image?' + timestamp;
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    function showAlert(msg, isError = true) {
+      const alertBox = document.getElementById('authAlert');
+      alertBox.textContent = msg;
+      alertBox.className = 'auth-alert-msg ' + (isError ? 'error' : 'success');
+      alertBox.style.display = 'block';
+    }
+
+    function fillDemoCredentials() {
+      document.getElementById('loginIdentifier').value = 'student@solivana.edu';
+      document.getElementById('loginPassword').value = 'password123';
+      document.getElementById('loginCaptchaInput').focus();
+      showAlert('Demo credentials filled! Please type the CAPTCHA code shown above to sign in.', false);
+    }
+
+    async function handleSignInSubmit(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const captcha = document.getElementById('loginCaptchaInput').value.trim();
+      const btn = document.getElementById('loginSubmitBtn');
+
+      if (!captcha) {
+        showAlert('Please enter the security verification code (CAPTCHA).');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing in...';
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password, captcha })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          showAlert('Welcome back, ' + (data.user ? data.user.name : '') + '! Entering Solivana...', false);
+          setTimeout(() => {
+            window.location.href = data.redirect || '/';
+          }, 600);
+        } else {
+          showAlert(data.message || 'Login failed.');
+          refreshCaptcha('login');
+          document.getElementById('loginCaptchaInput').value = '';
+          btn.disabled = false;
+          btn.innerHTML = '<span>Sign In to Portal</span> <i class="fa-solid fa-arrow-right"></i>';
+        }
+      } catch (err) {
+        showAlert('Network error connecting to authentication server.');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Sign In to Portal</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+    }
+
+    async function handleSignUpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const student_id = document.getElementById('regStudentId').value.trim();
+      const department = document.getElementById('regDept').value;
+      const year = document.getElementById('regYear').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const captcha = document.getElementById('regCaptchaInput').value.trim();
+      const btn = document.getElementById('regSubmitBtn');
+
+      if (password !== confirmPassword) {
+        showAlert('Passwords do not match. Please verify.');
+        return;
+      }
+
+      if (!captcha) {
+        showAlert('Please enter the CAPTCHA code.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Registering student...';
+
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, student_id, department, year, password, captcha })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          showAlert(data.message + ' Entering Solivana portal...', false);
+          setTimeout(() => {
+            window.location.href = data.redirect || '/';
+          }, 800);
+        } else {
+          showAlert(data.message || 'Registration failed.');
+          refreshCaptcha('reg');
+          document.getElementById('regCaptchaInput').value = '';
+          btn.disabled = false;
+          btn.innerHTML = '<span>Complete Student Registration</span> <i class="fa-solid fa-check"></i>';
+        }
+      } catch (err) {
+        showAlert('Error connecting to registration server.');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Complete Student Registration</span> <i class="fa-solid fa-check"></i>';
+      }
+    }
+  </script>
+</body>
+</html>

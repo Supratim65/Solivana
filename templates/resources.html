@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources & Support - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .resources-hero {
+      background: linear-gradient(135deg, #3e5c4b 0%, #264653 100%);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .resources-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .resources-hero p {
+      font-size: 1.1rem;
+      color: #e0f2fe;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .resources-container {
+      max-width: 1100px;
+      margin: -30px auto 60px;
+      padding: 0 20px;
+    }
+    .crisis-banner {
+      background: #fff5f5;
+      border: 2px solid #feb2b2;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 24px rgba(229, 62, 62, 0.08);
+    }
+    .crisis-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #c53030;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 15px;
+    }
+    .helpline-card {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #fed7d7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .helpline-card h4 {
+      color: #9b2c2c;
+      margin-bottom: 6px;
+    }
+    .helpline-card p {
+      font-size: 0.88rem;
+      color: #4a5568;
+      margin-bottom: 12px;
+    }
+    .helpline-phone {
+      display: inline-block;
+      background: #c53030;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .helpline-phone:hover {
+      background: #9b2c2c;
+    }
+    .section-heading {
+      color: #264653;
+      font-size: 1.8rem;
+      margin: 40px 0 20px;
+      text-align: center;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .tool-box {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tool-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .tool-icon {
+      font-size: 2rem;
+      color: #2a9d8f;
+      margin-bottom: 14px;
+    }
+    .tool-box h3 {
+      color: #264653;
+      margin-bottom: 8px;
+    }
+    .tool-box p {
+      color: #4a5568;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .tool-btn {
+      display: inline-block;
+      background: #3e5c4b;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .tool-btn:hover {
+      background: #2a9d8f;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html"><b>Home</b></a>
+      <a href="doctors.html"><b>Find a Therapist</b></a>
+      <a href="resources.html"><b>Resources</b></a>
+      <a href="contact.html"><b>Contact Us</b></a>
+      <a href="about.html"><b>About</b></a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn"><b><i class="fa-solid fa-comments"></i> Chat</b></a>
+      <div class="user-badge-container">
+        <div class="student-info-pill">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>{{ user.name if user else 'Student' }}</span>
+        </div>
+        <a href="/logout" class="logout-nav-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="resources-hero">
+    <h1>Mental Health Resources</h1>
+    <p>Comprehensive guidance, self-assessment tools, guided exercises, and verified emergency helplines for students.</p>
+  </div>
+
+  <div class="resources-container">
+    <!-- Immediate Help Callout -->
+    <div class="crisis-banner">
+      <div class="crisis-title">
+        <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+        <strong>Immediate Crisis Support & 24/7 Helplines</strong>
+      </div>
+      <p>If you or someone you know is feeling suicidal or in urgent emotional distress, reach out immediately. Help is completely free and confidential.</p>
+      
+      <div class="helpline-grid">
+        <div class="helpline-card">
+          <h4>Tele-MANAS (Govt. of India)</h4>
+          <p>24/7 Comprehensive Mental Health Helpline in multiple languages.</p>
+          <a href="tel:14416" class="helpline-phone"><i class="fa-solid fa-phone"></i> Call 14416</a>
+        </div>
+        <div class="helpline-card">
+          <h4>Vandrevala Foundation</h4>
+          <p>Round-the-clock free professional emotional support & counseling.</p>
+          <a href="tel:+919999666555" class="helpline-phone"><i class="fa-solid fa-phone"></i> +91 9999 666 555</a>
+        </div>
+        <div class="helpline-card">
+          <h4>KIRAN National Helpline</h4>
+          <p>Toll-free 24/7 mental health rehabilitation helpline by MSJE.</p>
+          <a href="tel:18005990019" class="helpline-phone"><i class="fa-solid fa-phone"></i> 1800-599-0019</a>
+        </div>
+        <div class="helpline-card">
+          <h4>Emergency Services</h4>
+          <p>National emergency number for police, medical, and ambulance.</p>
+          <a href="tel:112" class="helpline-phone"><i class="fa-solid fa-phone"></i> Dial 112</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Self-Help & Digital Tools -->
+    <h2 class="section-heading">Explore Wellness Tools</h2>
+    <div class="tools-grid">
+      <div class="tool-box">
+        <div class="tool-icon"><i class="fa-solid fa-robot"></i></div>
+        <h3>Saathi AI Chatbot</h3>
+        <p>Interactive first-aid mental health companion. Talk about stress, take PHQ-2 & GAD-2 screeners, and get instant calming guidance.</p>
+        <a href="chatbot.html" class="tool-btn">Open Saathi Chat</a>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-icon"><i class="fa-solid fa-user-doctor"></i></div>
+        <h3>Consult a Professional</h3>
+        <p>Schedule confidential sessions with licensed clinical psychologists, psychiatrists, and college counselors.</p>
+        <a href="doctors.html" class="tool-btn">View Therapists</a>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-icon"><i class="fa-solid fa-spa"></i></div>
+        <h3>Guided Meditation</h3>
+        <p>Listen to Alpha, Beta, Gamma frequency waves and soothing healing soundscapes designed for focus and deep tranquility.</p>
+        <a href="meditation.html" class="tool-btn">Start Meditation</a>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-icon"><i class="fa-solid fa-moon"></i></div>
+        <h3>Sleep Improvement</h3>
+        <p>Rain sounds, white noise, guided sleep sessions, and evidence-based sleep hygiene tips for restful nights.</p>
+        <a href="sleep.html" class="tool-btn">Sleep Sounds & Tips</a>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h3>Mindful E-Books</h3>
+        <p>Kindle-like digital library with curated literature on mental resilience, anxiety management, and self-compassion.</p>
+        <a href="ebook.html" class="tool-btn">Read Library</a>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-icon"><i class="fa-solid fa-book-journal-whills"></i></div>
+        <h3>Reflective Journal</h3>
+        <p>Express your feelings in a private, organized personal diary. Organize by folders and capture thoughts anytime.</p>
+        <a href="journal.html" class="tool-btn">Open Journal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>Solivana</h3>
+        <p>Empowering students with mental wellness, support, and positivity.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Solivana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

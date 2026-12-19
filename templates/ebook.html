@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Books Reader - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/epubjs/dist/epub.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">Counselling</a>
+      <a href="ebook.html"><b>E-Books</b></a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn">Chat</a>
+      <img src="https://i.pravatar.cc/40" alt="User" class="user-profile">
+    </div>
+  </nav>
+  <main style="max-width:900px;margin:2.5rem auto;padding:1rem;">
+    <h2 style="text-align:center;margin:30px 0 20px 0;color:#264653;">Your Kindle-like eBook Library</h2>
+    <div style="text-align:center;margin-bottom:30px">
+      <input type="file" id="upload-epub" accept=".epub" style="margin-bottom:15px;font-size:1rem;">
+      <div style="color:#4a6568;">Upload an EPUB file (your own or downloaded) to start reading in full Kindle style.</div>
+    </div>
+    <div id="reader-toolbar" style="display:none;text-align:center;background:#f8f5f0;padding:10px 0;">
+      <button class="reader-btn" onclick="prevPage()">&#8592; Prev</button>
+      <button class="reader-btn" onclick="nextPage()">Next &#8594;</button>
+      <button class="reader-btn" onclick="increaseFont()">A+</button>
+      <button class="reader-btn" onclick="decreaseFont()">A-</button>
+      <button class="reader-btn" onclick="toggleTheme()">☀️/🌙</button>
+      <span id="page-info" style="margin-left:12px;color:#455;">Page <span id="curr-page">1</span></span>
+      <button class="reader-btn" onclick="closeReader()" style="float:right;margin-left:22px;">Close</button>
+    </div>
+    <div id="ebook-reader" class="ebook-reader"></div>
+    <h2 class="section-title">Free eBooks and Deals <span style="font-size:1rem;color:#31a;">(view all)</span></h2>
+<div class="ebook-cards-row">
+  <div class="ebook-cover-card">
+    <img class="cover-img" src="https://covers.openlibrary.org/b/id/10958340-L.jpg" alt="The Will of Your Starseed Way">
+    <div class="card-title">The Will of Your Starseed Way</div>
+    <div class="card-author">Akashka</div>
+    <div class="card-price"><span class="price-main">$0.99</span> <span class="price-old">$4.99</span></div>
+  </div>
+  <div class="ebook-cover-card">
+    <img class="cover-img" src="https://covers.openlibrary.org/b/id/8365934-L.jpg" alt="The Holocaust Papers">
+    <div class="card-title">The Holocaust Papers</div>
+    <div class="card-author">Avraham Linhart</div>
+    <div class="card-price">Free <span class="price-old">$4.99</span></div>
+  </div>
+  <div class="ebook-cover-card">
+    <img class="cover-img" src="https://covers.openlibrary.org/b/id/8780973-L.jpg" alt="Search for the Lost">
+    <div class="card-title">Search for the Lost</div>
+    <div class="card-author">Graham Wilson</div>
+    <div class="card-price">Free <span class="price-old">$9.99</span></div>
+  </div>
+  <div class="ebook-cover-card">
+    <img class="cover-img" src="https://covers.openlibrary.org/b/id/8406786-L.jpg" alt="No Power No Mercy">
+    <div class="card-title">No Power No Mercy</div>
+    <div class="card-author">William Stone</div>
+    <div class="card-price"><span class="price-main">$0.99</span> <span class="price-old">$6.99</span></div>
+  </div>
+  <div class="ebook-cover-card">
+    <img class="cover-img" src="https://covers.openlibrary.org/b/id/8036865-L.jpg" alt="Escape to Osprey Cove">
+    <div class="card-title">Escape to Osprey Cove</div>
+    <div class="card-author">Luisa Marietta Gold</div>
+    <div class="card-price">Free</div>
+  </div>
+</div>
+  </main>
+  <script>
+let book, rendition, currentFontSize = 104;
+let totalPages = 1;
+const ebookReader = document.getElementById('ebook-reader');
+document.getElementById('upload-epub').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(file) {
+    ebookReader.innerHTML = "";
+    book = ePub(file);
+    rendition = book.renderTo(ebookReader, {
+      width:"100%",
+      height:"70vh",
+      spread: 'none',
+      flow: 'paginated'
+    });
+    rendition.display();
+    document.getElementById('reader-toolbar').style.display = "block";
+    rendition.themes.default({ 'body': { 'background': '#fff', 'color':'#262c2c', 'line-height':'1.7'} });
+    rendition.on('locationChanged', function(loc){
+      updatePageInfo();
+    });
+    updatePageInfo();
+  }
+});
+
+function updatePageInfo() {
+  if(rendition && book) {
+    const displayed = rendition.location && rendition.location.start ? parseInt(rendition.location.start.displayed.page) : 1;
+    const total = rendition.location && rendition.location.start ? parseInt(rendition.location.start.displayed.total) : 1;
+    document.getElementById('curr-page').textContent = displayed + " / " + total;
+  }
+}
+
+function prevPage() { if (rendition) rendition.prev(); }
+function nextPage() { if (rendition) rendition.next(); }
+function increaseFont() {
+  currentFontSize = Math.min(currentFontSize+10, 170);
+  if(rendition) rendition.themes.fontSize(currentFontSize + "%");
+}
+function decreaseFont() {
+  currentFontSize = Math.max(80, currentFontSize-10);
+  if(rendition) rendition.themes.fontSize(currentFontSize + "%");
+}
+function toggleTheme() {
+  if(!rendition) return;
+  let dark = rendition.themes._current == "night";
+  if(dark) {
+    rendition.themes.register("day", { "body": { "background": "#fff", "color": "#252624" }});
+    rendition.themes.select("day");
+  } else {
+    rendition.themes.register("night", { "body": { "background": "#212222", "color": "#f5e9d6" }});
+    rendition.themes.select("night");
+  }
+}
+function closeReader() {
+  ebookReader.innerHTML = "";
+  document.getElementById('reader-toolbar').style.display = "none";
+  document.getElementById('upload-epub').value = "";
+}
+  </script>
+</body>
+</html>

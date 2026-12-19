@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Our Doctors - Solivana</title>
+    <link rel="icon" type="image/png" href="/static/images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+      <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="navbar-left">
+        <a href="index.html" class="logo">
+          <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+          <span>Solivana</span>
+        </a>
+        <a href="index.html">Home</a>
+        <a href="doctors.html"><b>Talk to a Therapist</b></a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="navbar-right">
+        <a href="chatbot.html" class="chat-btn"><b><i class="fa-solid fa-comments"></i> Chat</b></a>
+        <div class="user-badge-container">
+          <div class="student-info-pill">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>{{ user.name if user else 'Student' }}</span>
+          </div>
+          <a href="/logout" class="logout-nav-btn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <main style="max-width:700px;margin:2rem auto;padding:1rem;">
+      <h2 style="text-align:center;margin:30px 0 20px 0;color:#264653;">Meet Our Doctors and Psychiatrists</h2>
+      <!-- Doctor Cards -->
+      <div class="doctor-card" data-doctor="Sinchan Das">
+        <div class="doctor-info">
+          <strong>Dr. Sinchan Das</strong> <small>(Assistant Professor)</small><br>
+          <span>Clinical Psychologist</span><br>
+          <span>Contact: 900706135</span>
+        </div>
+        <div class="dropdown-content">
+          <button class="book-btn book-session-btn">Book a Session</button>
+          <div class="book-options">
+            <button class="book-btn online-btn">Book Online Appointment</button>
+            <button class="book-btn">Book Offline Appointment</button>
+          </div>
+        </div>
+      </div>
+      <div class="doctor-card" data-doctor="Samim Ali">
+        <div class="doctor-info">
+          <strong>Mr. Samim Ali</strong> <small>(Tutor)</small><br>
+          <span>Physician Assistant</span><br>
+          <span>Contact: 8648838191</span>
+        </div>
+        <div class="dropdown-content">
+          <button class="book-btn book-session-btn">Book a Session</button>
+          <div class="book-options">
+            <button class="book-btn online-btn">Book Online Appointment</button>
+            <button class="book-btn">Book Offline Appointment</button>
+          </div>
+        </div>
+      </div>
+      <div class="doctor-card" data-doctor="Alok Chowdhury">
+        <div class="doctor-info">
+          <strong>Dr. Alok Chowdhury</strong> <small>(HOD Psychology)</small><br>
+          <span>Contact: 6306492616</span>
+        </div>
+        <div class="dropdown-content">
+          <button class="book-btn book-session-btn">Book a Session</button>
+          <div class="book-options">
+            <button class="book-btn online-btn">Book Online Appointment</button>
+            <button class="book-btn">Book Offline Appointment</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal for Booking Flow -->
+    <div id="booking-modal" class="modal-overlay">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="booking-step-calendar" class="booking-step">
+          <h3>Select a Date & Slot</h3>
+          <div id="calendar"></div>
+          <div id="slots"></div>
+        </div>
+        <div id="booking-step-reason" class="booking-step" style="display:none;">
+          <h3>State the Reason for Booking</h3>
+          <textarea id="reason-input" placeholder="State your reason..." rows="3"></textarea>
+          <button id="reason-next-btn" class="book-btn" style="margin-top:14px;">Next: Payment</button>
+        </div>
+        <div id="booking-step-payment" class="booking-step" style="display:none;">
+          <h3>Payment Gateway</h3>
+          <p>Amount:₹XXX</p>
+          <div class="payment-options">
+            <button class="pay-btn card-pay">
+              <img src="cardpayicon.png" style="vertical-align:middle;margin-right:8px;"
+              width="30px" height="30px">
+              Pay with Card
+            </button>
+            <button class="pay-btn upi-pay">
+              <img src="upilogo.png" alt="UPI" style="width:27px;height:22px;vertical-align:middle;margin-right:8px;">
+              Pay with UPI
+            </button>
+            <button class="pay-btn chamber-pay" style="display:none;">
+              <img src="cashicon.png" alt="Token" style="vertical-align:middle;margin-right:8px;"
+               width="30px" height="30px">
+              Pay on Chamber
+            </button>
+          </div>
+        </div>
+        <div id="booking-step-chat" class="booking-step" style="display:none;">
+          <h3>Booking Successful!</h3>
+          <div id="chat-section">
+            <div class="chat-header">Chat with <span id="chat-doctor-name"></span></div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" placeholder="Type a message..." disabled>
+              <button id="send-chat" class="book-btn" disabled>Send</button>
+            </div>
+          </div>
+        </div>
+        <div id="booking-step-venue" class="booking-step" style="display:none;">
+          <!-- This will be controlled by JS for offline payment -->
+        </div>
+      </div>
+    </div>
+    <script src="doctors.js"></script>
+</body>
+</html>

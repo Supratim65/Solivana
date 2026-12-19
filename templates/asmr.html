@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASMR Relaxation - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .asmr-hero {
+      background: linear-gradient(135deg, #264653 0%, #2a9d8f 100%);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .asmr-hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+    .asmr-hero p {
+      font-size: 1.1rem;
+      color: #e0f2fe;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .asmr-container {
+      max-width: 1000px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .asmr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .asmr-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .asmr-card:hover {
+      transform: translateY(-4px);
+    }
+    .asmr-icon {
+      font-size: 2.2rem;
+      color: #2a9d8f;
+      margin-bottom: 12px;
+    }
+    .asmr-card h3 {
+      color: #264653;
+      margin-bottom: 8px;
+    }
+    .asmr-card p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .asmr-card button {
+      background: #3e5c4b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .asmr-card button:hover {
+      background: #2a9d8f;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html"><b>Home</b></a>
+      <a href="doctors.html"><b>Find a Therapist</b></a>
+      <a href="resources.html"><b>Resources</b></a>
+      <a href="contact.html"><b>Contact Us</b></a>
+      <a href="about.html"><b>About</b></a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn"><b>Chat</b></a>
+      <img src="https://i.pravatar.cc/40" alt="User" class="user-profile">
+    </div>
+  </nav>
+
+  <div class="asmr-hero">
+    <h1>Gentle ASMR & Ambient Audio</h1>
+    <p>Soothe sensory overload and unwind your mind with gentle acoustic triggers and white noise.</p>
+  </div>
+
+  <div class="asmr-container">
+    <div class="asmr-grid">
+      <div class="asmr-card">
+        <div class="asmr-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+        <h3>Soft Rain on Leaves</h3>
+        <p>Gentle raindrops falling on a lush forest canopy to relieve stress.</p>
+        <button onclick="playAsmrSound('asmr1')"><i class="fa-solid fa-play"></i> Play / Pause</button>
+        <audio id="asmr1" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+      </div>
+
+      <div class="asmr-card">
+        <div class="asmr-icon"><i class="fa-solid fa-fire"></i></div>
+        <h3>Cozy Fireplace</h3>
+        <p>Crackling hearth wood fire for deep relaxation and feeling grounded.</p>
+        <button onclick="playAsmrSound('asmr2')"><i class="fa-solid fa-play"></i> Play / Pause</button>
+        <audio id="asmr2" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+      </div>
+
+      <div class="asmr-card">
+        <div class="asmr-icon"><i class="fa-solid fa-water"></i></div>
+        <h3>Ocean Tide & Waves</h3>
+        <p>Rhythmic, rolling shoreline waves to wash away racing thoughts.</p>
+        <button onclick="playAsmrSound('asmr3')"><i class="fa-solid fa-play"></i> Play / Pause</button>
+        <audio id="asmr3" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+      </div>
+
+      <div class="asmr-card">
+        <div class="asmr-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3>Lo-Fi Cafe Whispers</h3>
+        <p>Subtle coffee shop background ambiance for cozy, calm studying.</p>
+        <button onclick="playAsmrSound('asmr4')"><i class="fa-solid fa-play"></i> Play / Pause</button>
+        <audio id="asmr4" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>
+      </div>
+
+      <div class="asmr-card">
+        <div class="asmr-icon"><i class="fa-solid fa-feather"></i></div>
+        <h3>Soft Page Turning</h3>
+        <p>Crisp, gentle page turns from an old book in a quiet library.</p>
+        <button onclick="playAsmrSound('asmr5')"><i class="fa-solid fa-play"></i> Play / Pause</button>
+        <audio id="asmr5" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio>
+      </div>
+
+      <div class="asmr-card">
+        <div class="asmr-icon"><i class="fa-solid fa-wind"></i></div>
+        <h3>Night Breeze & Chimes</h3>
+        <p>Gentle wind chime melody swaying in a tranquil evening breeze.</p>
+        <button onclick="playAsmrSound('asmr6')"><i class="fa-solid fa-play"></i> Play / Pause</button>
+        <audio id="asmr6" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>Solivana</h3>
+        <p>Empowering students with mental wellness, support, and positivity.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Solivana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function playAsmrSound(id) {
+      const audio = document.getElementById(id);
+      if (!audio) return;
+      if (audio.paused) {
+        document.querySelectorAll("audio").forEach(a => {
+          if (a !== audio) a.pause();
+        });
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Solivana</title>
+  <link rel="icon" type="image/png" href="/static/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, #3e5c4b 0%, #264653 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 20px 50px;
+    }
+    .about-hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+    .about-hero p {
+      font-size: 1.15rem;
+      color: #e0f2fe;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .about-content {
+      max-width: 1000px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin: 30px 0 50px;
+    }
+    .pillar-card {
+      background: white;
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .pillar-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #eef7f3;
+      color: #3e5c4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 16px;
+    }
+    .pillar-card h3 {
+      color: #264653;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    .pillar-card p {
+      color: #64748b;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .statement-box {
+      background: #f8fafc;
+      border-left: 5px solid #2a9d8f;
+      padding: 24px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 40px;
+    }
+    .statement-box h3 {
+      color: #264653;
+      margin-bottom: 8px;
+    }
+    .statement-box p {
+      color: #475569;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="/static/images/logo.png" alt="Solivana Logo" class="logo-img">
+        <span>Solivana</span>
+      </a>
+      <a href="index.html"><b>Home</b></a>
+      <a href="doctors.html"><b>Find a Therapist</b></a>
+      <a href="resources.html"><b>Resources</b></a>
+      <a href="contact.html"><b>Contact Us</b></a>
+      <a href="about.html"><b>About</b></a>
+    </div>
+    <div class="navbar-right">
+      <a href="chatbot.html" class="chat-btn"><b><i class="fa-solid fa-comments"></i> Chat</b></a>
+      <div class="user-badge-container">
+        <div class="student-info-pill">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>{{ user.name if user else 'Student' }}</span>
+        </div>
+        <a href="/logout" class="logout-nav-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="about-hero">
+    <img src="/static/images/logo.png" alt="Solivana Emblem" style="width: 105px; height: 105px; border-radius: 50%; box-shadow: 0 8px 30px rgba(0,0,0,0.3); border: 3px solid rgba(255,255,255,0.85); margin-bottom: 16px; background:#fdfbf7;">
+    <h1>About Solivana</h1>
+    <p style="font-size:0.95rem;letter-spacing:1px;text-transform:uppercase;color:#bbf7d0;font-weight:600;margin-bottom:10px;">A Brighter You, Together • Mental Health • Support • Growth</p>
+    <p>Empowering university and higher education students with confidential, accessible, and compassionate psychological well-being tools.</p>
+  </div>
+
+  <div class="about-content">
+    <div class="statement-box">
+      <h3>Our Core Mission</h3>
+      <p>Higher education brings exciting milestones, but it also carries significant academic pressure, career uncertainty, and social stress. Solivana was designed as a holistic digital sanctuary where every student can find instant first-aid mental support, professional therapist connections, restorative mindfulness audio, and a safe reflective space without stigma.</p>
+    </div>
+
+    <h2 style="text-align:center;color:#264653;margin-bottom:20px;">Four Pillars of Student Well-being</h2>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>AI First-Aid Companion</h3>
+        <p>Saathi is available 24/7 to provide grounded conversational support, box breathing guidance, and standardized mood screeners (PHQ-2, GAD-2).</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-user-doctor"></i></div>
+        <h3>Licensed Care Network</h3>
+        <p>Direct appointment booking with qualified clinical psychologists and psychiatrists for both online tele-consults and in-chamber visits.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-headphones-simple"></i></div>
+        <h3>Mindful Audio & Media</h3>
+        <p>Carefully calibrated brain wave frequencies (Alpha, Beta, Gamma), rain soundscapes, ASMR triggers, and motivational student podcasts.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+        <h3>Private Expression & Reading</h3>
+        <p>Interactive Kindle-style book reader and a secure personal journaling system stored locally on your device for absolute peace of mind.</p>
+      </div>
+    </div>
+
+    <div class="statement-box" style="border-left-color: #e76f51;">
+      <h3 style="color:#e76f51;"><i class="fa-solid fa-shield-halved"></i> Ethical AI & Safety Disclaimer</h3>
+      <p>Solivana and Saathi are supportive companions and educational tools, not substitutes for clinical diagnosis or emergency medical care. If you are experiencing a mental health emergency, please immediately call emergency services at <strong>112</strong> or the national toll-free helpline <strong>14416</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>Solivana</h3>
+        <p>Empowering students with mental wellness, support, and positivity.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Solivana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
