@@ -71,7 +71,14 @@ function selectMood(moodType, btn) {
     ' <a href="chatbot.html" style="color:#2a9d8f;font-weight:bold;margin-left:8px;text-decoration:underline;">Talk with Saathi →</a>';
   toast.style.display = "block";
 
-  // Persist daily mood check-ins locally for privacy-first reflection
+  // Sync mood check-in to backend so Saathi remembers how you're feeling
+  fetch("/api/mood", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mood: moodType })
+  }).catch(() => {});
+
+  // Also persist daily mood check-ins locally for privacy-first reflection
   try {
     const history = JSON.parse(localStorage.getItem("solivanaMoodHistory") || "[]");
     history.push({ mood: moodType, date: new Date().toISOString() });
@@ -81,7 +88,7 @@ function selectMood(moodType, btn) {
     if (uniqueDays > 1) {
       const note = document.createElement("div");
       note.style.cssText = "font-size:0.78rem;color:#475569;margin-top:6px;";
-      note.textContent = `You've checked in on ${uniqueDays} day(s) recently (saved privately on this device).`;
+      note.textContent = `You've checked in on ${uniqueDays} day(s) recently (saved privately for Saathi).`;
       toast.appendChild(note);
     }
   } catch (err) {

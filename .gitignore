@@ -2,6 +2,11 @@
 .env
 instance/config.py
 instance/users.json
+instance/*.db
+instance/*.db-journal
+instance/*.db-wal
+instance/*.db-shm
+instance/*.sqlite*
 
 # Large offline LLM model (do not push to Git / cloud hosts)
 models/*.gguf

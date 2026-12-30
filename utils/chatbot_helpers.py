@@ -307,7 +307,117 @@ def get_chat_status():
     }
 
 
-def _build_chat_messages(message, conversation_history=None, max_turns=8):
+TONE_INSTRUCTIONS = {
+    "warm": "Style preference: **Warm & Listening** — prioritize empathy, emotional validation, and gentle conversational support.",
+    "practical": "Style preference: **Practical & Action-Oriented** — acknowledge feelings briefly, then offer concrete, structured micro-steps or checklists.",
+    "gentle": "Style preference: **Short & Gentle** — keep responses extra calm, concise (2–4 short sentences), and low-pressure.",
+}
+
+MOOD_LABELS = {
+    "great": "feeling great",
+    "calm": "feeling calm",
+    "okay": "feeling okay",
+    "stressed": "feeling stressed",
+    "help": "feeling low / needing to talk",
+}
+
+
+def build_personalized_system_prompt(user_context=None):
+    """Build the system prompt tailored safely to the logged-in student."""
+    if not user_context:
+        return SYSTEM_PROMPT
+
+    sections = [SYSTEM_PROMPT, "\n--- Student Personalization Context (use gently, never recite verbatim) ---"]
+
+    preferred_name = (user_context.get("preferred_name") or "").strip()
+    if preferred_name:
+        sections.append(f"- Student's preferred name: {preferred_name} (use naturally once in a while, not in every sentence).")
+
+    year = (user_context.get("year") or "").strip()
+    dept = (user_context.get("department") or "").strip()
+    if year or dept:
+        bg = " ".join(x for x in (year, dept) if x)
+        sections.append(f"- Academic context (background only): {bg} student.")
+
+    tone = user_context.get("tone") or "warm"
+    if tone in TONE_INSTRUCTIONS:
+        sections.append(f"- {TONE_INSTRUCTIONS[tone]}")
+
+    focus_areas = user_context.get("focus_areas") or []
+    if focus_areas:
+        sections.append(f"- Topics they want support with right now: {', '.join(focus_areas)}.")
+
+    note = (user_context.get("personal_note") or "").strip()
+    if note:
+        sections.append(f"- Personal preference note from the student: \"{note}\"")
+
+    recent_moods = user_context.get("recent_moods") or []
+    if recent_moods:
+        latest = recent_moods[0]
+        latest_label = MOOD_LABELS.get(latest.get("mood"), latest.get("mood", ""))
+        trend = ", ".join(MOOD_LABELS.get(m.get("mood"), m.get("mood", "")) for m in recent_moods[:4])
+        note_part = f" (note: {latest['note']})" if latest.get("note") else ""
+        sections.append(
+            f"- Latest mood check-in: {latest_label}{note_part}. Recent check-ins (newest first): {trend}."
+        )
+
+    recent_screeners = user_context.get("recent_screeners") or []
+    if recent_screeners:
+        parts = []
+        for s in recent_screeners[:2]:
+            st = (s.get("screener_type") or "").upper()
+            parts.append(f"{st}: {s.get('score')}/{s.get('max_score')} ({s.get('severity')})")
+        sections.append(
+            f"- Recent self-screener context (non-diagnostic, mention gently only if relevant): {'; '.join(parts)}."
+        )
+
+    sections.append(
+        "- Respect privacy: do not sound robotic, never reveal raw profile strings or say 'according to my database'. "
+        "Weave this naturally so the student feels heard and remembered."
+    )
+    return "\n".join(sections)
+
+
+def build_welcome_message(user_context=None):
+    """Build a warm, personalized opening greeting for the chat UI."""
+    if not user_context:
+        return (
+            "Hello! I'm **Saathi**, your personal mental health support companion.\n\n"
+            "College life can be demanding, and I'm here to listen without judgment. How are you feeling today?"
+        )
+
+    name = (user_context.get("preferred_name") or "").strip()
+    greeting = f"Hey **{name}**!" if name else "Hello!"
+    lines = [f"{greeting} I'm **Saathi**, your personal mental health support companion."]
+
+    recent_moods = user_context.get("recent_moods") or []
+    if recent_moods:
+        mood_key = recent_moods[0].get("mood")
+        mood_line = {
+            "great": "I noticed you checked in feeling **great**—love to see that! Want to reflect on what's going well today?",
+            "calm": "I saw you checked in feeling **calm**. Let's keep that steadiness going—anything on your mind?",
+            "okay": "I saw you checked in feeling **okay**. Taking things one moment at a time counts—how's your day unfolding?",
+            "stressed": "I saw you checked in feeling **stressed**. You don't have to carry it alone—want to unpack what's weighing on you, or try a quick **Box Breathing** reset?",
+            "help": "I noticed you checked in feeling **low and needing to talk**. I'm really glad you're here—take your time and share whatever feels comfortable.",
+        }.get(mood_key)
+        if mood_line:
+            lines.append(mood_line)
+    else:
+        focus = user_context.get("focus_areas") or []
+        if focus:
+            lines.append(
+                f"I'm keeping your focus areas in mind (**{', '.join(focus[:2])}**). How are things feeling right now?"
+            )
+        else:
+            lines.append(
+                "How are you feeling today? You can share what's on your mind, try **Box Breathing**, "
+                "or take a quick **PHQ-2 / GAD-2** check-in below."
+            )
+
+    return "\n\n".join(lines)
+
+
+def _build_chat_messages(message, conversation_history=None, max_turns=10):
     messages = []
     if conversation_history and isinstance(conversation_history, list):
         for turn in conversation_history[-max_turns:]:
@@ -321,7 +431,7 @@ def _build_chat_messages(message, conversation_history=None, max_turns=8):
     return messages
 
 
-def _call_gemini(message, conversation_history, model):
+def _call_gemini(message, conversation_history, model, system_prompt):
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 
@@ -331,7 +441,7 @@ def _call_gemini(message, conversation_history, model):
         contents.append({"role": role, "parts": [{"text": m["content"]}]})
 
     payload = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "system_instruction": {"parts": [{"text": system_prompt}]},
         "contents": contents,
         "generationConfig": {
             "temperature": 0.7,
@@ -352,8 +462,8 @@ def _call_gemini(message, conversation_history, model):
     return reply
 
 
-def _call_openai_compatible(url, api_key, model, message, conversation_history, extra_headers=None):
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}] + _build_chat_messages(message, conversation_history)
+def _call_openai_compatible(url, api_key, model, message, conversation_history, system_prompt, extra_headers=None):
+    messages = [{"role": "system", "content": system_prompt}] + _build_chat_messages(message, conversation_history)
     payload = {
         "model": model,
         "messages": messages,
@@ -410,23 +520,31 @@ def is_crisis_message(message):
     return bool(message and EMERGENCY_PATTERN.search(message))
 
 
-def get_rule_based_response(message):
+def get_rule_based_response(message, user_context=None):
     message_lower = message.lower().strip()
+    name = ((user_context or {}).get("preferred_name") or "").strip()
+    prefix = f"{name}, " if name else ""
+    reply = None
     for pattern, responses in RESPONSE_PATTERNS:
         if re.search(pattern, message_lower):
-            return random.choice(responses)
+            reply = random.choice(responses)
+            break
 
-    default_responses = [
-        "I'm here to listen. Could you tell me a little more about what's been going on and how it's making you feel?",
-        "Thank you for trusting me with that. What feels like the heaviest part of this right now?",
-        "I hear you. Taking things one step at a time is okay—what's one small thing that usually helps you feel even a bit steadier?",
-        "That sounds like a lot to carry. Would you like to talk through it, try a quick **Box Breathing** reset, or take a short **Mood / Anxiety Screener**?",
-    ]
-    return random.choice(default_responses)
+    if reply is None:
+        default_responses = [
+            f"{prefix}I'm here to listen. Could you tell me a little more about what's been going on and how it's making you feel?",
+            "Thank you for trusting me with that. What feels like the heaviest part of this right now?",
+            "I hear you. Taking things one step at a time is okay—what's one small thing that usually helps you feel even a bit steadier?",
+            "That sounds like a lot to carry. Would you like to talk through it, try a quick **Box Breathing** reset, or take a short **Mood / Anxiety Screener**?",
+        ]
+        reply = random.choice(default_responses)
+    elif name and not reply.startswith(("Hello!", "Hi ")):
+        reply = f"{name}, {reply[0].lower()}{reply[1:]}"
+    return reply
 
 
-def get_chat_reply(message, conversation_history=None):
-    """Return (response_text, metadata_dict) using crisis guardrails -> cloud API -> local GGUF -> fallback."""
+def get_chat_reply(message, conversation_history=None, user_context=None):
+    """Return (response_text, metadata_dict) using crisis guardrails -> personalized cloud API -> local GGUF -> fallback."""
     if not message or not message.strip():
         return (
             "I'm here for you whenever you're ready to share. How can I support you today?",
@@ -448,6 +566,7 @@ def get_chat_reply(message, conversation_history=None):
             },
         )
 
+    system_prompt = build_personalized_system_prompt(user_context)
     info = _detect_active_provider()
     provider = info["provider"]
     model = info["model"]
@@ -455,7 +574,7 @@ def get_chat_reply(message, conversation_history=None):
     # 2. Try selected cloud API provider
     try:
         if provider == "gemini":
-            text = _call_gemini(message, conversation_history, model)
+            text = _call_gemini(message, conversation_history, model, system_prompt)
             return text, {**info, "ai_active": True, "is_crisis": False}
 
         if provider == "groq":
@@ -465,6 +584,7 @@ def get_chat_reply(message, conversation_history=None):
                 model,
                 message,
                 conversation_history,
+                system_prompt,
             )
             return text, {**info, "ai_active": True, "is_crisis": False}
 
@@ -475,6 +595,7 @@ def get_chat_reply(message, conversation_history=None):
                 model,
                 message,
                 conversation_history,
+                system_prompt,
                 extra_headers={
                     "HTTP-Referer": os.getenv("APP_URL", "http://127.0.0.1:5000"),
                     "X-Title": "Solivana Mental Health Support",
@@ -490,6 +611,7 @@ def get_chat_reply(message, conversation_history=None):
                 model,
                 message,
                 conversation_history,
+                system_prompt,
             )
             return text, {**info, "ai_active": True, "is_crisis": False}
 
@@ -503,7 +625,7 @@ def get_chat_reply(message, conversation_history=None):
         llm = _get_llm()
         if llm is not None:
             try:
-                messages = [{"role": "system", "content": SYSTEM_PROMPT}] + _build_chat_messages(
+                messages = [{"role": "system", "content": system_prompt}] + _build_chat_messages(
                     message, conversation_history, max_turns=4
                 )
                 with _model_lock:
@@ -519,9 +641,9 @@ def get_chat_reply(message, conversation_history=None):
             except Exception as exc:
                 logger.error(f"Error during Llama inference: {exc}")
 
-    # 4. Graceful rule-based fallback (never leave a student hanging with a 500 error)
+    # 4. Graceful rule-based fallback (still personalized!)
     return (
-        get_rule_based_response(message),
+        get_rule_based_response(message, user_context=user_context),
         {
             "provider": "fallback",
             "model": "first-aid-rules",
@@ -533,7 +655,7 @@ def get_chat_reply(message, conversation_history=None):
     )
 
 
-def get_chat_response(message, conversation_history=None):
+def get_chat_response(message, conversation_history=None, user_context=None):
     """Backwards-compatible helper returning just the reply text."""
-    text, _ = get_chat_reply(message, conversation_history)
+    text, _ = get_chat_reply(message, conversation_history, user_context=user_context)
     return text

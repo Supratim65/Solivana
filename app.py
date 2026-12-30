@@ -1,15 +1,32 @@
-from collections import OrderedDict
-from datetime import datetime
 import os
-import threading
-import uuid
 
 from flask import Flask, render_template, request, jsonify, session, send_from_directory, redirect, Response
 
-from utils.chatbot_helpers import get_chat_reply, get_chat_status, is_crisis_message, load_env_file
+from utils.chatbot_helpers import (
+    build_welcome_message,
+    get_chat_reply,
+    get_chat_status,
+    is_crisis_message,
+    load_env_file,
+)
 from utils.assessment_tools import start_assessment, process_answer
 from utils.user_db import verify_student, register_student
 from utils.captcha import generate_captcha_code, generate_captcha_svg
+from utils.wellness_store import (
+    ALLOWED_FOCUS_AREAS,
+    append_chat_message,
+    build_user_context,
+    clear_all_user_data,
+    clear_chat_messages,
+    get_chat_messages,
+    get_conversation_turns,
+    get_preferences,
+    get_recent_moods,
+    get_recent_screeners,
+    log_mood,
+    log_screener_result,
+    save_preferences,
+)
 
 # Load local .env if present (OS env vars always take precedence on cloud hosts)
 load_env_file()
@@ -30,49 +47,29 @@ elif not app.config.get('SECRET_KEY'):
 if os.getenv('SESSION_COOKIE_SECURE') is not None:
     app.config['SESSION_COOKIE_SECURE'] = os.getenv('SESSION_COOKIE_SECURE', 'false').lower() == 'true'
 
-# Server-side bounded conversation store (avoids Flask's ~4 KB browser cookie limit)
-_MAX_HISTORY_TURNS = 20
-_MAX_SESSIONS = 1000
-_history_lock = threading.Lock()
-_chat_histories = OrderedDict()
+
+def _current_user():
+    return session.get('user')
 
 
-def _get_chat_sid():
-    sid = session.get('chat_sid')
-    if not sid:
-        sid = uuid.uuid4().hex
-        session['chat_sid'] = sid
-    return sid
+def _current_email():
+    user = _current_user()
+    return (user.get('email') or '').strip().lower() if user else ''
 
 
-def _get_history(sid):
-    with _history_lock:
-        history = _chat_histories.get(sid)
-        if history is not None:
-            _chat_histories.move_to_end(sid)
-            return list(history)
-        return []
-
-
-def _append_history(sid, user_msg, bot_msg):
-    with _history_lock:
-        history = _chat_histories.get(sid, [])
-        history.append({
-            'user': user_msg,
-            'bot': bot_msg,
-            'time': datetime.now().strftime("%H:%M"),
-        })
-        if len(history) > _MAX_HISTORY_TURNS:
-            history = history[-_MAX_HISTORY_TURNS:]
-        _chat_histories[sid] = history
-        _chat_histories.move_to_end(sid)
-        while len(_chat_histories) > _MAX_SESSIONS:
-            _chat_histories.popitem(last=False)
-
-
-def _clear_history(sid):
-    with _history_lock:
-        _chat_histories.pop(sid, None)
+def _context_summary(user_context):
+    recent_moods = user_context.get('recent_moods') or []
+    recent_screeners = user_context.get('recent_screeners') or []
+    return {
+        'preferred_name': user_context.get('preferred_name') or '',
+        'tone': user_context.get('tone') or 'warm',
+        'focus_areas': user_context.get('focus_areas') or [],
+        'share_mood': bool(user_context.get('share_mood', True)),
+        'share_screener': bool(user_context.get('share_screener', True)),
+        'has_personal_note': bool((user_context.get('personal_note') or '').strip()),
+        'latest_mood': recent_moods[0] if recent_moods else None,
+        'latest_screener': recent_screeners[0] if recent_screeners else None,
+    }
 
 
 # Make current student user accessible in all templates
@@ -100,7 +97,9 @@ def require_student_login():
         request.path.endswith('.jpg')):
         return None
     if not session.get('user'):
-        if request.path.startswith('/api/') or request.path in ('/chat', '/chat/reset') or request.path.startswith('/screener/'):
+        if (request.path.startswith('/api/') or
+            request.path.startswith('/chat') or
+            request.path.startswith('/screener/')):
             return jsonify({'error': 'Authentication required', 'redirect': '/login.html'}), 401
         return redirect('/login.html')
 
@@ -115,6 +114,72 @@ def health():
 @app.route('/api/chat-status')
 def chat_status():
     return jsonify(get_chat_status())
+
+
+# Personalization preferences API
+@app.route('/api/preferences', methods=['GET', 'PUT', 'POST'])
+def api_preferences():
+    user = _current_user()
+    email = _current_email()
+    if request.method == 'GET':
+        prefs = get_preferences(email, user=user)
+        return jsonify({
+            'preferences': prefs,
+            'allowed_focus_areas': list(ALLOWED_FOCUS_AREAS),
+        })
+
+    data = request.get_json(silent=True) or {}
+    saved = save_preferences(email, data)
+    ctx = build_user_context(user)
+    return jsonify({
+        'success': True,
+        'preferences': saved,
+        'context_summary': _context_summary(ctx),
+        'welcome': build_welcome_message(ctx),
+    })
+
+
+# Mood check-in API (shared between Home page and Saathi chatbot)
+@app.route('/api/mood', methods=['GET', 'POST'])
+def api_mood():
+    email = _current_email()
+    if request.method == 'GET':
+        return jsonify({'moods': get_recent_moods(email, limit=14)})
+
+    data = request.get_json(silent=True) or {}
+    mood = (data.get('mood') or '').strip().lower()
+    note = data.get('note') or ''
+    try:
+        entry = log_mood(email, mood, note)
+    except ValueError:
+        return jsonify({'error': 'Invalid mood value.'}), 400
+    ctx = build_user_context(_current_user())
+    return jsonify({
+        'success': True,
+        'entry': entry,
+        'context_summary': _context_summary(ctx),
+    })
+
+
+# Screener history API
+@app.route('/api/screeners/history', methods=['GET'])
+def api_screener_history():
+    email = _current_email()
+    return jsonify({'results': get_recent_screeners(email, limit=10)})
+
+
+# Full privacy reset: clears preferences, mood logs, screener results, and chat messages
+@app.route('/api/personalization/clear', methods=['POST'])
+def api_clear_personalization():
+    email = _current_email()
+    clear_all_user_data(email)
+    session.pop('assessment', None)
+    ctx = build_user_context(_current_user())
+    return jsonify({
+        'success': True,
+        'context_summary': _context_summary(ctx),
+        'welcome': build_welcome_message(ctx),
+    })
 
 
 # Captcha verification image endpoint
@@ -185,15 +250,11 @@ def api_register():
     return jsonify({'success': True, 'message': 'Student registration successful!', 'redirect': '/'})
 
 
-# Logout endpoint
+# Logout endpoint (preserves saved personalization & wellness history for next sign-in)
 @app.route('/logout')
 def logout():
-    sid = session.get('chat_sid')
-    if sid:
-        _clear_history(sid)
     session.pop('user', None)
     session.pop('assessment', None)
-    session.pop('chat_sid', None)
     return redirect('/login.html')
 
 
@@ -359,21 +420,44 @@ def about():
     return render_template('about.html')
 
 
+# Persistent chat history + personalized greeting loader
+@app.route('/chat/history', methods=['GET'])
+def chat_history():
+    user = _current_user()
+    email = _current_email()
+    ctx = build_user_context(user)
+    return jsonify({
+        'messages': get_chat_messages(email, limit=40),
+        'welcome': build_welcome_message(ctx),
+        'context_summary': _context_summary(ctx),
+    })
+
+
 # Chat API endpoint
 @app.route('/chat', methods=['POST'])
 def chat():
     data = request.get_json(silent=True) or {}
     user_message = (data.get('message') or '').strip()
-    sid = _get_chat_sid()
+    user = _current_user()
+    email = _current_email()
 
     if not user_message:
         return jsonify({'response': "I'm here whenever you're ready to share. How are you feeling today?"})
 
+    user_context = build_user_context(user)
+
     # Safety first: crisis messages always bypass any active screener & cloud API
     if is_crisis_message(user_message):
         session.pop('assessment', None)
-        bot_response, meta = get_chat_reply(user_message, [])
-        _append_history(sid, user_message, bot_response)
+        bot_response, meta = get_chat_reply(user_message, [], user_context=user_context)
+        append_chat_message(email, 'user', user_message, is_crisis=False)
+        append_chat_message(
+            email,
+            'assistant',
+            bot_response,
+            is_crisis=True,
+            meta={'helplines': meta.get('helplines', [])},
+        )
         return jsonify({
             'response': bot_response,
             'is_crisis': True,
@@ -394,30 +478,57 @@ def chat():
         result = process_answer(assessment, user_message)
         if result.get('completed'):
             session.pop('assessment', None)
+            if 'score' in result and 'max_score' in result:
+                log_screener_result(
+                    email,
+                    result.get('type', ''),
+                    result['score'],
+                    result['max_score'],
+                    result.get('severity', ''),
+                )
+                ctx_after = build_user_context(user)
+                result['context_summary'] = _context_summary(ctx_after)
+                summary_text = (
+                    f"{result.get('name', 'Screener')} completed — "
+                    f"Score: {result['score']}/{result['max_score']} ({result.get('severity', '')}). "
+                    f"{result.get('feedback', '')}"
+                )
+                append_chat_message(email, 'assistant', summary_text, meta={'type': 'screener_result'})
         else:
             session['assessment'] = assessment
             session.modified = True
         return jsonify(result)
 
-    # Normal LLM / fallback response
-    history = _get_history(sid)
-    bot_response, meta = get_chat_reply(user_message, history)
-    _append_history(sid, user_message, bot_response)
+    # Normal personalized LLM / fallback response
+    history = get_conversation_turns(email, limit_turns=10)
+    bot_response, meta = get_chat_reply(user_message, history, user_context=user_context)
+    append_chat_message(email, 'user', user_message)
+    append_chat_message(
+        email,
+        'assistant',
+        bot_response,
+        meta={'provider': meta.get('provider'), 'label': meta.get('label'), 'ai_active': meta.get('ai_active')},
+    )
 
     return jsonify({
         'response': bot_response,
         'is_crisis': meta.get('is_crisis', False),
         'meta': meta,
+        'context_summary': _context_summary(user_context),
     })
 
 
 @app.route('/chat/reset', methods=['POST'])
 def chat_reset():
-    sid = session.get('chat_sid')
-    if sid:
-        _clear_history(sid)
+    email = _current_email()
+    clear_chat_messages(email)
     session.pop('assessment', None)
-    return jsonify({'success': True})
+    ctx = build_user_context(_current_user())
+    return jsonify({
+        'success': True,
+        'welcome': build_welcome_message(ctx),
+        'context_summary': _context_summary(ctx),
+    })
 
 
 @app.route('/screener/<screener_type>', methods=['GET'])
